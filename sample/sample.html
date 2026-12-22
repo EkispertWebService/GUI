@@ -64,6 +64,7 @@ function init(){
   conditionApp = new expGuiCondition(document.getElementById("condition"));
   conditionApp.setConfigure("ssl", true);
   conditionApp.dispCondition();
+  conditionApp.setConfigure(conditionApp.CONDITION_TRAIN, "hidden"); // 平均探索では train は無効なため非表示
 
   // 経路表示パーツ初期化
   resultApp = new expGuiCourse(document.getElementById("result"));

@@ -24,6 +24,11 @@
         // 平均経路探索のみに制限
         dateTimeApp.dispDateTime(dateTimeApp.SEARCHTYPE_PLAIN);
     }
+
+    function initCondition(){
+        // 平均探索では train は無効なため非表示
+        conditionApp.setConfigure(conditionApp.CONDITION_TRAIN, "hidden");
+    }
 // -->
 </script>
 </head>
