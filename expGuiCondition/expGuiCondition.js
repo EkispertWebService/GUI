@@ -63,7 +63,7 @@ var expGuiCondition = function (pObject, config) {
 
     // 変数郡
     // デフォルト探索条件
-    var def_condition_t = "T3221233232319";
+    var def_condition_t = "T322123323231912";
     var def_condition_f = "F3321122120000101";
     var def_condition_a = "A23121141";
     var def_sortType = "ekispert"; // デフォルトソート
@@ -170,6 +170,12 @@ var expGuiCondition = function (pObject, config) {
         // 深夜急行バス
         var conditionId = "midnightBus";
         var conditionLabel = "深夜急行バス";
+        var tmpOption = new Array("利用する", "利用しない");
+        var tmpValue = new Array("normal", "never");
+        tmp_conditionObject[conditionId.toLowerCase()] = addCondition(conditionLabel, tmpOption, tmpValue);
+        // 鉄道
+        var conditionId = "train";
+        var conditionLabel = "鉄道";
         var tmpOption = new Array("利用する", "利用しない");
         var tmpValue = new Array("normal", "never");
         tmp_conditionObject[conditionId.toLowerCase()] = addCondition(conditionLabel, tmpOption, tmpValue);
@@ -649,6 +655,9 @@ var expGuiCondition = function (pObject, config) {
         buffer += outSeparator("localBus");
         // 船
         buffer += outConditionRadio("ship");
+        buffer += outSeparator("ship");
+        // 鉄道
+        buffer += outConditionRadio("train");
         buffer += '</div>';
 
         buffer += '<div id="' + baseId + ':conditionGroup:' + String(4) + '" class="exp_clearfix" style="display:none;">';
@@ -739,6 +748,7 @@ var expGuiCondition = function (pObject, config) {
         buffer += outConditionSelect("highwayBus", "whiteSelect"); // 高速バス
         buffer += outConditionSelect("connectionBus", "greenSelect"); // 連絡バス
         buffer += outConditionSelect("ship", "whiteSelect"); // 船
+        buffer += outConditionSelect("train", "greenSelect"); // 鉄道
         buffer += '</div>';
         buffer += '</div>';
 
@@ -1211,6 +1221,13 @@ var expGuiCondition = function (pObject, config) {
             setValue("walk", parseInt(conditionList_t[11]));
             setValue("midnightBus", parseInt(conditionList_t[12]));
             // 13:固定
+            // 14:固定(communityBus未対応)
+            // 15桁目を持たない条件文字列は、デフォルト値(利用する)として扱う
+            if (conditionList_t.length >= 16) {
+                setValue("train", parseInt(conditionList_t[15]));
+            } else {
+                setValue("train", 2);
+            }
             // 探索条件(F)
             setValue("surchargeKind", parseInt(conditionList_f[1]));
             // 定期種別初期値については、「通勤:(value=3)、通学（大学）:(value=1)、通学（高校）:(value=2)、通学（中学）:(value=4)」の順でラジオボタンの要素を表示したい
@@ -1339,6 +1356,8 @@ var expGuiCondition = function (pObject, config) {
         conditionList_t[11] = getValueIndex("walk", parseInt(conditionList_t[11]));
         conditionList_t[12] = getValueIndex("midnightBus", parseInt(conditionList_t[12]));
         // 13:固定
+        // 14:固定(communityBus未対応)
+        conditionList_t[15] = getValueIndex("train", parseInt(conditionList_t[15]));
         // 探索条件(F)
         var conditionList_f = def_condition_f.split('');
         conditionList_f[1] = getValueIndex("surchargeKind", parseInt(conditionList_f[1]));
@@ -1598,6 +1617,7 @@ var expGuiCondition = function (pObject, config) {
     this.CONDITION_LINER = "liner";
     this.CONDITION_WALK = "walk";
     this.CONDITION_MIDNIGHTBUS = "midnightBus";
+    this.CONDITION_TRAIN = "train";
     this.CONDITION_SURCHARGEKIND = "surchargeKind";
     this.CONDITION_TEIKIKIND = "teikiKind";
     this.CONDITION_JRSEASONALRATE = "JRSeasonalRate";
