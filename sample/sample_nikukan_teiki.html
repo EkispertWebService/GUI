@@ -37,6 +37,8 @@
 		conditionApp.setConfigure(conditionApp.CONDITION_PRICETYPE,"hidden");
         conditionApp.setCondition(conditionApp.CONDITION_NIKUKANTEIKI,true);
         conditionApp.setConfigure(conditionApp.CONDITION_NIKUKANTEIKI,"hidden");
+        // 平均探索では train は無効なため非表示
+        conditionApp.setConfigure(conditionApp.CONDITION_TRAIN, "hidden");
 	}
 	function initResult(){
         // 再読み込みをオンにする
