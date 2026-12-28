@@ -4,7 +4,7 @@
  *  サンプルコード
  *  https://github.com/EkispertWebService/GUI
  *  
- *  Version:2026-12-04
+ *  Version:2026-12-24
  *  
  *  Copyright (C) Val Laboratory Corporation. All rights reserved.
  **/
